@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sequelstring AI Orchestration - Presentation</title>
+    <!-- Importing Figtree Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Importing Mermaid for Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --ibm-blue: #0f62fe;
+            --rh-green: #00c805;
+            --yellow: #f1c21b;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Figtree', sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            padding: 5rem 8rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--ibm-blue);
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        p,
+        li {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: #333333;
+            font-weight: 400;
+        }
+
+        .highlight-blue {
+            color: var(--ibm-blue);
+            font-weight: 700;
+        }
+
+        .highlight-green {
+            color: var(--rh-green);
+            font-weight: 700;
+        }
+
+        .highlight-yellow {
+            display: inline-block;
+            background-color: var(--yellow);
+            color: #000000;
+            padding: 0.1rem 0.5rem;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 4rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        button {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-family: 'Figtree', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background-color: var(--ibm-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(15, 98, 254, 0.3);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .metric-box {
+            border-left: 6px solid var(--rh-green);
+            padding: 1.5rem 2.5rem;
+            background-color: #f8f9fa;
+            margin-bottom: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .metric-box h3 {
+            font-size: 2.5rem;
+            margin: 0 0 0.5rem 0;
+            color: #000000;
+        }
+
+        .mermaid-wrapper {
+            background-color: #ffffff;
+            border: 1px solid #eaeaea;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .tag {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--ibm-blue);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #eaeaea;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--rh-green);
+            width: 25%;
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevSlide()">Previous</button>
+        <button onclick="nextSlide()">Next</button>
+    </div>
+
+    <div class="slider-container" id="slider">
+        <!-- Slide 1 -->
+        <div class="slide">
+            <span class="tag">Sequelstring AI</span>
+            <h1>Autonomous Invoice Orchestration<br>for Enterprise Finance</h1>
+            <p style="font-size: 1.6rem; max-width: 900px; margin-top: 2rem;">
+                A multi-agent swarm replacing deterministic, rigid RPA with adaptive, intelligent agents capable of
+                <span class="highlight-blue">semantic understanding</span>, <span
+                    class="highlight-green">confidence-based routing</span>, and <span
+                    class="highlight-yellow">deterministic auditing</span>.
+            </p>
+        </div>
+
+        <!-- Slide 2: The Workflow -->
+        <div class="slide">
+            <span class="tag">System Architecture</span>
+            <h2>Multi-Agent Decision Protocol</h2>
+            <p style="max-width: 1100px; margin-bottom: 2rem;">A fully autonomous orchestration protocol. The
+                <strong>Root Orchestrator</strong> delegates cognitive tasks to specialized sub-agents, routing
+                exceptions based on computed confidence.
+            </p>
+
+            <div class="mermaid-wrapper"
+                style="padding: 1.5rem; text-align: center; width: 100%; box-sizing: border-box;">
+                <div class="mermaid">
+                    graph LR
+                    %% Initial Node
+                    A([Raw Invoice PDF]) -->|Spatial AI Extraction| B[Root Orchestrator]
+
+                    %% Orchestration Layers
+                    style B fill:#0f62fe,stroke:#000,stroke-width:2px,color:#fff
+
+                    B --> C[Intake Agent<br>Extract & Classify]
+                    C -->|Semantic Triage| D[Duplicate Agent<br>Anomaly Scoring]
+
+                    D -->|Pass| E[PO Match Agent<br>3-Way Fuzzy Sync]
+                    D -.->|High Anomaly| Z[Blocked: Flagged Duplicate]
+
+                    E --> F[GL Auto-Coder Agent<br>Pattern Prediction]
+
+                    F --> G[Surcharge Agent<br>Variance Logic]
+
+                    G --> H[ITC Agent<br>Tax Recon]
+
+                    H -->|Confidence > 85%| I((Approved: Post to ERP))
+                    style I fill:#00c805,stroke:#000,stroke-width:2px,color:#fff
+
+                    H -.->|Low Confidence| Y[Human Review Queue]
+                    style Y fill:#f1c21b,stroke:#000,stroke-width:2px,color:#000
+                    style Z fill:#ff4d4f,stroke:#000,stroke-width:2px,color:#fff
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: The "How" and The Value -->
+        <div class="slide">
+            <span class="tag">Intelligence Layer</span>
+            <h2>How the Agents Work & The Value They Drive</h2>
+            <div class="grid-2">
+                <div>
+                    <h3 style="color: var(--ibm-blue); font-size: 1.7rem; margin-bottom: 1rem;">Predictive Auto-Coding
+                    </h3>
+                    <p><strong>How:</strong> The GL Agent converts unstructured descriptions into complex mathematical
+                        features using text vectorization combined with Master Data heuristics.<br><br>
+                        <strong>Value:</strong> Eliminates manual ledger entry. It predicts the correct accounting code
+                        instantly with bounded confidence logic.
+                    </p>
+                </div>
+                <div>
+                    <h3 style="color: var(--ibm-blue); font-size: 1.7rem; margin-bottom: 1rem;">Unsupervised Anomaly
+                        Scoring</h3>
+                    <p><strong>How:</strong> The Duplicate Agent projects invoice attributes into a latent mathematical
+                        space. It scores new invoices against historical density patterns.<br><br>
+                        <strong>Value:</strong> Protects enterprise capital. It flags fraud, double-billing, and
+                        previously unrecorded anomaly patterns before payment.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 4: Database and Confidence -->
+        <div class="slide">
+            <span class="tag">State Persistence</span>
+            <h2>Why Confidence Drops: The Role of the Database</h2>
+            <div class="grid-2">
+                <div>
+                    <p style="font-size: 1.4rem;">The Orchestrator's confidence is directly tied to the robustness of
+                        the <strong>Historical Database</strong>.</p>
+                    <ul style="margin-top: 2rem; list-style-type: disc; padding-left: 1.5rem;">
+                        <li style="margin-bottom: 1.2rem;"><strong>Sparse History:</strong> If a vendor is entirely new
+                            or has less than 5 historical records, the predictive models lack the statistical power to
+                            confidently assign a GL code or verify a baseline.</li>
+                        <li style="margin-bottom: 1.2rem;"><strong>Data Drift:</strong> If an existing vendor suddenly
+                            bills for a radically different service (e.g., hardware vendor billing for consulting), the
+                            semantic distance flags the transaction.</li>
+                        <li><strong>The Action:</strong> The system purposefully degrades confidence. It refuses to
+                            hallucinate, instead routing the edge-case to the <span class="highlight-yellow">Human
+                                Review Queue</span> for mandatory auditing.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div
+                        style="background-color: #f8f9fa; padding: 2rem; border-radius: 8px; border-top: 6px solid var(--ibm-blue);">
+                        <h3 style="margin-top: 0; color: var(--ibm-blue);">What's inside the DB?</h3>
+                        <p style="margin-bottom: 0.5rem; font-size: 1.1rem;"><strong>1. Master Data:</strong> Verified
+                            Vendor IDs, Open Purchase Orders, Trust Scores.</p>
+                        <p style="margin-bottom: 0.5rem; font-size: 1.1rem;"><strong>2. Transactional History:</strong>
+                            Thousands of previously cleared invoices acting as the training corpus.</p>
+                        <p style="margin-bottom: 0; font-size: 1.1rem;"><strong>3. Semantic Vectors:</strong>
+                            Pre-computed embeddings of standard enterprise expense policies (Travel, Software, Hardware
+                            logic).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <span class="tag">Business Value</span>
+            <h2>Guaranteed KPI Improvements</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="metric-box">
+                        <h3 class="highlight-green">85%+</h3>
+                        <p style="margin: 0; font-weight: 600;">Straight Through Processing (STP)</p>
+                    </div>
+                    <div class="metric-box">
+                        <h3 class="highlight-blue">
+                            < 2 Minutes</h3>
+                                <p style="margin: 0; font-weight: 600;">End-to-End Cycle Time</p>
+                    </div>
+                    <div class="metric-box">
+                        <h3 class="highlight-yellow">Zero</h3>
+                        <p style="margin: 0; font-weight: 600;">Vendor Late Payment Penalties</p>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <p style="font-size: 1.4rem;">The orchestrator actively captures dynamic KPIs by referencing
+                        PostgreSQL validation layers against actual processing runs.</p>
+                    <p style="font-size: 1.4rem; margin-top: 1.5rem;">Empowers financial controllers with oversight,
+                        automating trivial invoices and focusing human capital on edge-case exception management.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { primaryColor: '#f4f4f4', primaryTextColor: '#000000', edgeLabelBackground: '#ffffff', tertiaryColor: '#f4f4f4', fontSize: '16px' } });
+
+        let currentSlide = 0;
+        const totalSlides = 5;
+        const slider = document.getElementById('slider');
+        const progressBar = document.getElementById('progress');
+
+        function updateSlide() {
+            slider.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+
+</html>
